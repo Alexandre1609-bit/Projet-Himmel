@@ -1,5 +1,3 @@
-k8s/manifests/jobs/dns-token.yaml
-
 # krb5 (curlimages/curl:8.23.0) ! CVE côté serveur KDC/kadmind, non atteignables :
 # le conteneur fait une seule requête HTTPS vers DuckDNS, sans Kerberos donc ignore tempo acceptable pour pouvoir push
 # Correctif : krb5 1.22.3-r0, pas encore d'image curl reconstruite d'après page officielle docker de l'image
@@ -20,3 +18,7 @@ CVE-2026-40355 exp:2026-12-11
 CVE-2026-40356 exp:2026-12-11
 CVE-2026-71199 exp:2026-12-11
 CVE-2026-71200 exp:2026-12-11
+
+
+##openssl: openssl: Denial of Service via memory leak in QUIC:  pas de QUIC configuré, et correctif attendu dans l'image
+CVE-2026-124709 exp:2026-12-27
