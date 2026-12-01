@@ -25,7 +25,7 @@ spec:
             datasources:
               - name: Prometheus
                 type: prometheus
-                url: http://prometheus-kube-prometheus-prometheus.prometheus.svc.cluster.local:9090 # yamllint disable-line rule:colons rule:line-lenght
+                url: http://prometheus-kube-prometheus-prometheus.prometheus.svc.cluster.local:9090 # yamllint disable-line rule:colons rule:line-length
                 isDefault: true
               - name: Loki
                 type: loki
