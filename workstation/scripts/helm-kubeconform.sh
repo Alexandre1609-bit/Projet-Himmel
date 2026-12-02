@@ -2,7 +2,7 @@
 set -euo pipefail
 cd "$(git rev-parse --show-toplevel)"
 
-kube_version="1.31.14"
+kube_version="1.31.0"
 prefix='$values/'
 
 for file in k8s/apps/*.yaml; do
@@ -16,9 +16,8 @@ for file in k8s/apps/*.yaml; do
 	 if [[ -z "$chart" ]]; then
         continue
     fi
-
+	echo "== $name"
 	args=(template "$name")
-
     if [[ "$repo" == https://* ]]; then
           args+=("$chart" --repo "$repo")
       else
@@ -31,14 +30,9 @@ for file in k8s/apps/*.yaml; do
           args+=(-f "${values_file#"$prefix"}")
       fi
 
-      helm "${args[@]}" > /dev/null
-
-
-
-	#echo "repo=$repo chart=$chart version=$version values_file=$values_file"
-	#echo "values_inline=$values_inline"
+      if [[ -n "$values_inline"  ]]; then
+           helm "${args[@]}" -f <(printf '%s' "$values_inline") | kubeconform -strict -kubernetes-version 1.31.0 -summary -skip CustomResourceDefinition -schema-location default -schema-location 'https://raw.githubusercontent.com/datreeio/CRDs-catalog/main/{{.Group}}/{{.ResourceKind}}_{{.ResourceAPIVersion}}.json'
+        else
+           helm "${args[@]}" | kubeconform -strict -kubernetes-version 1.31.0 -summary -skip CustomResourceDefinition -schema-location default -schema-location 'https://raw.githubusercontent.com/datreeio/CRDs-catalog/main/{{.Group}}/{{.ResourceKind}}_{{.ResourceAPIVersion}}.json'
+		fi
 done
-
-
-
-#➜  homelab-k8s git:(main) ✗ helm template prometheus prometheus-community/kube-prometheus-stack --kube-version $kube-verison --version $version
