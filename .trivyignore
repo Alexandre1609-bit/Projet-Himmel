@@ -22,3 +22,9 @@ CVE-2026-71200 exp:2026-12-11
 
 ##openssl: openssl: Denial of Service via memory leak in QUIC:  pas de QUIC configuré, et correctif attendu dans l'image
 CVE-2026-124709 exp:2026-12-27
+
+## openssl: Denial of Service via unbounded QUIC frame queueing (curl + nginx) : pas de QUIC configuré, correctif 3.5.10 pas encore dans les images
+CVE-2026-107494 exp:2026-12-27
+
+## busybox: Information disclosure via unconfigured HTTP daemon document root (curl + nginx) : applet httpd de busybox jamais lancée (nginx sert, curl fait une requête), correctif 1.37.0-r32 pas encore dans les images
+CVE-2026-140044 exp:2026-12-27
