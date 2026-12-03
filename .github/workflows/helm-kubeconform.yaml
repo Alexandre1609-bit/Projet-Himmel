@@ -1,0 +1,48 @@
+---
+name: helm-kubeconform
+
+on:
+  push:
+    branches: [ "main" ]
+    tags: [ "v*.*.*" ]
+    paths:
+      - "k8s/apps/**"
+      - ".github/workflows/helm-kubeconform.yaml"
+      - "workstation/scripts/helm-kubeconform.sh"
+  pull_request:
+    branches: [ "main" ]
+    types: [opened, synchronize, reopened]
+    paths:
+      - "k8s/apps/**"
+      - ".github/workflows/helm-kubeconform.yaml"
+      - "workstation/scripts/helm-kubeconform.sh"
+
+permissions:
+  contents: read
+
+jobs:
+  helm-kubeconform-charts-scan:
+    name: install dependencies and scan manifests
+    runs-on: ubuntu-latest
+    steps:
+      - name: code checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+
+      - name: helm install
+        uses: azure/setup-helm@2f5e7bc67f1f9972ab16657bb795f36d8f04de0e # v5.1.0
+        with:
+          version: "v3.17.0"
+
+      - name: yq install
+        run: |
+           pip install yq==3.4.3
+           yq --version
+
+      - name: kubeconform install
+        run: |
+          curl -OL "https://github.com/yannh/kubeconform/releases/download/v0.8.0/kubeconform-linux-amd64.tar.gz"
+          echo "9bc2bffbf71f261128533edaf912153948b7ff238f9a531ae6d34466ec287883  kubeconform-linux-amd64.tar.gz" | sha256sum -c
+          tar xvzf kubeconform-linux-amd64.tar.gz && sudo mv kubeconform /usr/local/bin/
+
+      - name: manifests scan
+        run: bash workstation/scripts/helm-kubeconform.sh
