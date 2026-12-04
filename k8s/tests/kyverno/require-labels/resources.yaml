@@ -1,0 +1,235 @@
+# Ressources de test pour require-labels (kyverno test).
+---
+# pass : name + env: test
+apiVersion: v1
+kind: Pod
+metadata:
+  name: labels-ok
+  namespace: nginx
+  labels:
+    app.kubernetes.io/name: labels-ok
+    env: test
+spec:
+  securityContext:
+    seccompProfile:
+      type: RuntimeDefault
+    runAsNonRoot: true
+    runAsUser: 101
+    runAsGroup: 101
+  containers:
+    - name: nginx
+      image: nginx/nginx-unprivileged:1.31.10-alpine-slim
+      securityContext:
+        readOnlyRootFilesystem: true
+        allowPrivilegeEscalation: false
+        privileged: false
+        capabilities:
+          drop:
+            - ALL
+      resources:
+        requests:
+          memory: "64Mi"
+          cpu: "250m"
+        limits:
+          memory: "128Mi"
+          cpu: "500m"
+---
+# pass : name + env: prod
+apiVersion: v1
+kind: Pod
+metadata:
+  name: labels-prod-ok
+  namespace: nginx
+  labels:
+    app.kubernetes.io/name: labels-prod-ok
+    env: prod
+spec:
+  securityContext:
+    seccompProfile:
+      type: RuntimeDefault
+    runAsNonRoot: true
+    runAsUser: 101
+    runAsGroup: 101
+  containers:
+    - name: nginx
+      image: nginx/nginx-unprivileged:1.31.10-alpine-slim
+      securityContext:
+        readOnlyRootFilesystem: true
+        allowPrivilegeEscalation: false
+        privileged: false
+        capabilities:
+          drop:
+            - ALL
+      resources:
+        requests:
+          memory: "64Mi"
+          cpu: "250m"
+        limits:
+          memory: "128Mi"
+          cpu: "500m"
+---
+# pass : un label en plus ne doit pas gêner
+apiVersion: v1
+kind: Pod
+metadata:
+  name: labels-extra-ok
+  namespace: nginx
+  labels:
+    app.kubernetes.io/name: labels-extra-ok
+    env: test
+    team: infra
+spec:
+  securityContext:
+    seccompProfile:
+      type: RuntimeDefault
+    runAsNonRoot: true
+    runAsUser: 101
+    runAsGroup: 101
+  containers:
+    - name: nginx
+      image: nginx/nginx-unprivileged:1.31.10-alpine-slim
+      securityContext:
+        readOnlyRootFilesystem: true
+        allowPrivilegeEscalation: false
+        privileged: false
+        capabilities:
+          drop:
+            - ALL
+      resources:
+        requests:
+          memory: "64Mi"
+          cpu: "250m"
+        limits:
+          memory: "128Mi"
+          cpu: "500m"
+---
+# fail : aucun label
+apiVersion: v1
+kind: Pod
+metadata:
+  name: no-labels-ko
+  namespace: nginx
+spec:
+  securityContext:
+    seccompProfile:
+      type: RuntimeDefault
+    runAsNonRoot: true
+    runAsUser: 101
+    runAsGroup: 101
+  containers:
+    - name: nginx
+      image: nginx/nginx-unprivileged:1.31.10-alpine-slim
+      securityContext:
+        readOnlyRootFilesystem: true
+        allowPrivilegeEscalation: false
+        privileged: false
+        capabilities:
+          drop:
+            - ALL
+      resources:
+        requests:
+          memory: "64Mi"
+          cpu: "250m"
+        limits:
+          memory: "128Mi"
+          cpu: "500m"
+---
+# fail : app.kubernetes.io/name manquant
+apiVersion: v1
+kind: Pod
+metadata:
+  name: no-name-ko
+  namespace: nginx
+  labels:
+    env: test
+spec:
+  securityContext:
+    seccompProfile:
+      type: RuntimeDefault
+    runAsNonRoot: true
+    runAsUser: 101
+    runAsGroup: 101
+  containers:
+    - name: nginx
+      image: nginx/nginx-unprivileged:1.31.10-alpine-slim
+      securityContext:
+        readOnlyRootFilesystem: true
+        allowPrivilegeEscalation: false
+        privileged: false
+        capabilities:
+          drop:
+            - ALL
+      resources:
+        requests:
+          memory: "64Mi"
+          cpu: "250m"
+        limits:
+          memory: "128Mi"
+          cpu: "500m"
+---
+# fail : env manquant
+apiVersion: v1
+kind: Pod
+metadata:
+  name: no-env-ko
+  namespace: nginx
+  labels:
+    app.kubernetes.io/name: no-env-ko
+spec:
+  securityContext:
+    seccompProfile:
+      type: RuntimeDefault
+    runAsNonRoot: true
+    runAsUser: 101
+    runAsGroup: 101
+  containers:
+    - name: nginx
+      image: nginx/nginx-unprivileged:1.31.10-alpine-slim
+      securityContext:
+        readOnlyRootFilesystem: true
+        allowPrivilegeEscalation: false
+        privileged: false
+        capabilities:
+          drop:
+            - ALL
+      resources:
+        requests:
+          memory: "64Mi"
+          cpu: "250m"
+        limits:
+          memory: "128Mi"
+          cpu: "500m"
+---
+# fail : valeur d'env interdite
+apiVersion: v1
+kind: Pod
+metadata:
+  name: env-dev-ko
+  namespace: nginx
+  labels:
+    app.kubernetes.io/name: env-dev-ko
+    env: dev
+spec:
+  securityContext:
+    seccompProfile:
+      type: RuntimeDefault
+    runAsNonRoot: true
+    runAsUser: 101
+    runAsGroup: 101
+  containers:
+    - name: nginx
+      image: nginx/nginx-unprivileged:1.31.10-alpine-slim
+      securityContext:
+        readOnlyRootFilesystem: true
+        allowPrivilegeEscalation: false
+        privileged: false
+        capabilities:
+          drop:
+            - ALL
+      resources:
+        requests:
+          memory: "64Mi"
+          cpu: "250m"
+        limits:
+          memory: "128Mi"
+          cpu: "500m"

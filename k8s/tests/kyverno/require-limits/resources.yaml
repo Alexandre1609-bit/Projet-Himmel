@@ -1,0 +1,126 @@
+# Ressources de test pour require-limits (kyverno test).
+---
+# pass : requests + limits complets
+apiVersion: v1
+kind: Pod
+metadata:
+  name: limits-complete-ok
+  namespace: nginx
+  labels:
+    app.kubernetes.io/name: limits-complete-ok
+    env: test
+spec:
+  securityContext:
+    seccompProfile:
+      type: RuntimeDefault
+    runAsNonRoot: true
+    runAsUser: 101
+    runAsGroup: 101
+  containers:
+    - name: nginx
+      image: nginx/nginx-unprivileged:1.31.10-alpine-slim
+      securityContext:
+        readOnlyRootFilesystem: true
+        allowPrivilegeEscalation: false
+        privileged: false
+        capabilities:
+          drop:
+            - ALL
+      resources:
+        requests:
+          memory: "64Mi"
+          cpu: "250m"
+        limits:
+          memory: "128Mi"
+          cpu: "500m"
+---
+# fail : limits.cpu manquant
+apiVersion: v1
+kind: Pod
+metadata:
+  name: no-limits-cpu-ko
+  namespace: nginx
+  labels:
+    app.kubernetes.io/name: no-limits-cpu-ko
+    env: test
+spec:
+  securityContext:
+    seccompProfile:
+      type: RuntimeDefault
+    runAsNonRoot: true
+    runAsUser: 101
+    runAsGroup: 101
+  containers:
+    - name: nginx
+      image: nginx/nginx-unprivileged:1.31.10-alpine-slim
+      securityContext:
+        readOnlyRootFilesystem: true
+        allowPrivilegeEscalation: false
+        privileged: false
+        capabilities:
+          drop:
+            - ALL
+      resources:
+        requests:
+          memory: "64Mi"
+          cpu: "250m"
+        limits:
+          memory: "128Mi"
+---
+# fail : pas de requests
+apiVersion: v1
+kind: Pod
+metadata:
+  name: no-requests-ko
+  namespace: nginx
+  labels:
+    app.kubernetes.io/name: no-requests-ko
+    env: test
+spec:
+  securityContext:
+    seccompProfile:
+      type: RuntimeDefault
+    runAsNonRoot: true
+    runAsUser: 101
+    runAsGroup: 101
+  containers:
+    - name: nginx
+      image: nginx/nginx-unprivileged:1.31.10-alpine-slim
+      securityContext:
+        readOnlyRootFilesystem: true
+        allowPrivilegeEscalation: false
+        privileged: false
+        capabilities:
+          drop:
+            - ALL
+      resources:
+        limits:
+          memory: "128Mi"
+          cpu: "500m"
+---
+# fail : aucun bloc resources
+apiVersion: v1
+kind: Pod
+metadata:
+  name: no-resources-ko
+  namespace: nginx
+  labels:
+    app.kubernetes.io/name: no-resources-ko
+    env: test
+spec:
+  securityContext:
+    seccompProfile:
+      type: RuntimeDefault
+    runAsNonRoot: true
+    runAsUser: 101
+    runAsGroup: 101
+  containers:
+    - name: nginx
+      image: nginx/nginx-unprivileged:1.31.10-alpine-slim
+      securityContext:
+        readOnlyRootFilesystem: true
+        allowPrivilegeEscalation: false
+        privileged: false
+        capabilities:
+          drop:
+            - ALL
