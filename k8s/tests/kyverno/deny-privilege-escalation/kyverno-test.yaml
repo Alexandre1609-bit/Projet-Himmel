@@ -1,0 +1,19 @@
+apiVersion: cli.kyverno.io/v1alpha1
+kind: Test
+metadata:
+  name: deny-privilege-escalation
+policies:
+  - ../../../manifests/kyverno/deny-privilege-escalation.yaml
+resources:
+  - resources.yaml
+results:
+  - policy: deny-privilege-escalation
+    rule: validation
+    kind: Pod
+    resources: [ape-false-ok]
+    result: pass
+  - policy: deny-privilege-escalation
+    rule: validation
+    kind: Pod
+    resources: [ape-true-ko, ape-absent-ko]
+    result: fail
