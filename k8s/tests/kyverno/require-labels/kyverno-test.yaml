@@ -1,0 +1,19 @@
+apiVersion: cli.kyverno.io/v1alpha1
+kind: Test
+metadata:
+  name: require-labels
+policies:
+  - ../../../manifests/kyverno/require-labels.yaml
+resources:
+  - resources.yaml
+results:
+  - policy: require-labels-on-resources
+    rule: validation
+    kind: Pod
+    resources: [labels-ok, labels-prod-ok, labels-extra-ok]
+    result: pass
+  - policy: require-labels-on-resources
+    rule: validation
+    kind: Pod
+    resources: [no-labels-ko, no-name-ko, no-env-ko, env-dev-ko]
+    result: fail

@@ -1,0 +1,19 @@
+apiVersion: cli.kyverno.io/v1alpha1
+kind: Test
+metadata:
+  name: require-limits
+policies:
+  - ../../../manifests/kyverno/require-limits.yaml
+resources:
+  - resources.yaml
+results:
+  - policy: require-limits
+    rule: validation
+    kind: Pod
+    resources: [limits-complete-ok]
+    result: pass
+  - policy: require-limits
+    rule: validation
+    kind: Pod
+    resources: [no-limits-cpu-ko, no-requests-ko, no-resources-ko]
+    result: fail
