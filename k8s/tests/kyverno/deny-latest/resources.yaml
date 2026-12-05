@@ -1,0 +1,205 @@
+# Ressources de test pour deny-latest-image (kyverno test).
+---
+# pass : tag précis
+apiVersion: v1
+kind: Pod
+metadata:
+  name: tag-ok
+  namespace: nginx
+  labels:
+    app.kubernetes.io/name: tag-ok
+    env: test
+spec:
+  securityContext:
+    seccompProfile:
+      type: RuntimeDefault
+    runAsNonRoot: true
+    runAsUser: 101
+    runAsGroup: 101
+  containers:
+    - name: nginx
+      image: nginx/nginx-unprivileged:1.31.10-alpine-slim
+      securityContext:
+        readOnlyRootFilesystem: true
+        allowPrivilegeEscalation: false
+        privileged: false
+        capabilities:
+          drop:
+            - ALL
+      resources:
+        requests:
+          memory: "64Mi"
+          cpu: "250m"
+        limits:
+          memory: "128Mi"
+          cpu: "500m"
+---
+# pass : digest (valeur factice, seule la forme compte)
+apiVersion: v1
+kind: Pod
+metadata:
+  name: digest-ok
+  namespace: nginx
+  labels:
+    app.kubernetes.io/name: digest-ok
+    env: test
+spec:
+  securityContext:
+    seccompProfile:
+      type: RuntimeDefault
+    runAsNonRoot: true
+    runAsUser: 101
+    runAsGroup: 101
+  containers:
+    - name: nginx
+      image: nginx/nginx-unprivileged@sha256:0000000000000000000000000000000000000000000000000000000000000000
+      securityContext:
+        readOnlyRootFilesystem: true
+        allowPrivilegeEscalation: false
+        privileged: false
+        capabilities:
+          drop:
+            - ALL
+      resources:
+        requests:
+          memory: "64Mi"
+          cpu: "250m"
+        limits:
+          memory: "128Mi"
+          cpu: "500m"
+---
+# pass : le ':' du port ne doit pas être pris pour un tag
+apiVersion: v1
+kind: Pod
+metadata:
+  name: registry-port-tag-ok
+  namespace: nginx
+  labels:
+    app.kubernetes.io/name: registry-port-tag-ok
+    env: test
+spec:
+  securityContext:
+    seccompProfile:
+      type: RuntimeDefault
+    runAsNonRoot: true
+    runAsUser: 101
+    runAsGroup: 101
+  containers:
+    - name: nginx
+      image: registry.local:5000/nginx:1.31.10
+      securityContext:
+        readOnlyRootFilesystem: true
+        allowPrivilegeEscalation: false
+        privileged: false
+        capabilities:
+          drop:
+            - ALL
+      resources:
+        requests:
+          memory: "64Mi"
+          cpu: "250m"
+        limits:
+          memory: "128Mi"
+          cpu: "500m"
+---
+# fail : tag latest explicite
+apiVersion: v1
+kind: Pod
+metadata:
+  name: latest-ko
+  namespace: nginx
+  labels:
+    app.kubernetes.io/name: latest-ko
+    env: test
+spec:
+  securityContext:
+    seccompProfile:
+      type: RuntimeDefault
+    runAsNonRoot: true
+    runAsUser: 101
+    runAsGroup: 101
+  containers:
+    - name: nginx
+      image: nginx/nginx-unprivileged:latest
+      securityContext:
+        readOnlyRootFilesystem: true
+        allowPrivilegeEscalation: false
+        privileged: false
+        capabilities:
+          drop:
+            - ALL
+      resources:
+        requests:
+          memory: "64Mi"
+          cpu: "250m"
+        limits:
+          memory: "128Mi"
+          cpu: "500m"
+---
+# fail : sans tag = latest implicite
+apiVersion: v1
+kind: Pod
+metadata:
+  name: no-tag-ko
+  namespace: nginx
+  labels:
+    app.kubernetes.io/name: no-tag-ko
+    env: test
+spec:
+  securityContext:
+    seccompProfile:
+      type: RuntimeDefault
+    runAsNonRoot: true
+    runAsUser: 101
+    runAsGroup: 101
+  containers:
+    - name: nginx
+      image: nginx/nginx-unprivileged
+      securityContext:
+        readOnlyRootFilesystem: true
+        allowPrivilegeEscalation: false
+        privileged: false
+        capabilities:
+          drop:
+            - ALL
+      resources:
+        requests:
+          memory: "64Mi"
+          cpu: "250m"
+        limits:
+          memory: "128Mi"
+          cpu: "500m"
+---
+# fail : port de registre mais pas de tag
+apiVersion: v1
+kind: Pod
+metadata:
+  name: registry-port-no-tag-ko
+  namespace: nginx
+  labels:
+    app.kubernetes.io/name: registry-port-no-tag-ko
+    env: test
+spec:
+  securityContext:
+    seccompProfile:
+      type: RuntimeDefault
+    runAsNonRoot: true
+    runAsUser: 101
+    runAsGroup: 101
+  containers:
+    - name: nginx
+      image: registry.local:5000/nginx
+      securityContext:
+        readOnlyRootFilesystem: true
+        allowPrivilegeEscalation: false
+        privileged: false
+        capabilities:
+          drop:
+            - ALL
+      resources:
+        requests:
+          memory: "64Mi"
+          cpu: "250m"
+        limits:
+          memory: "128Mi"
+          cpu: "500m"

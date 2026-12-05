@@ -1,0 +1,102 @@
+# Ressources de test pour deny-privilege-escalation (kyverno test).
+---
+# pass : allowPrivilegeEscalation: false explicite
+apiVersion: v1
+kind: Pod
+metadata:
+  name: ape-false-ok
+  namespace: nginx
+  labels:
+    app.kubernetes.io/name: ape-false-ok
+    env: test
+spec:
+  securityContext:
+    seccompProfile:
+      type: RuntimeDefault
+    runAsNonRoot: true
+    runAsUser: 101
+    runAsGroup: 101
+  containers:
+    - name: nginx
+      image: nginx/nginx-unprivileged:1.31.10-alpine-slim
+      securityContext:
+        readOnlyRootFilesystem: true
+        allowPrivilegeEscalation: false
+        privileged: false
+        capabilities:
+          drop:
+            - ALL
+      resources:
+        requests:
+          memory: "64Mi"
+          cpu: "250m"
+        limits:
+          memory: "128Mi"
+          cpu: "500m"
+---
+# fail : allowPrivilegeEscalation: true
+apiVersion: v1
+kind: Pod
+metadata:
+  name: ape-true-ko
+  namespace: nginx
+  labels:
+    app.kubernetes.io/name: ape-true-ko
+    env: test
+spec:
+  securityContext:
+    seccompProfile:
+      type: RuntimeDefault
+    runAsNonRoot: true
+    runAsUser: 101
+    runAsGroup: 101
+  containers:
+    - name: nginx
+      image: nginx/nginx-unprivileged:1.31.10-alpine-slim
+      securityContext:
+        readOnlyRootFilesystem: true
+        allowPrivilegeEscalation: true
+        privileged: false
+        capabilities:
+          drop:
+            - ALL
+      resources:
+        requests:
+          memory: "64Mi"
+          cpu: "250m"
+        limits:
+          memory: "128Mi"
+          cpu: "500m"
+---
+# fail : champ absent (policy stricte, voulu)
+apiVersion: v1
+kind: Pod
+metadata:
+  name: ape-absent-ko
+  namespace: nginx
+  labels:
+    app.kubernetes.io/name: ape-absent-ko
+    env: test
+spec:
+  securityContext:
+    seccompProfile:
+      type: RuntimeDefault
+    runAsNonRoot: true
+    runAsUser: 101
+    runAsGroup: 101
+  containers:
+    - name: nginx
+      image: nginx/nginx-unprivileged:1.31.10-alpine-slim
+      securityContext:
+        readOnlyRootFilesystem: true
+        privileged: false
+        capabilities:
+          drop:
+            - ALL
+      resources:
+        requests:
+          memory: "64Mi"
+          cpu: "250m"
+        limits:
+          memory: "128Mi"
+          cpu: "500m"

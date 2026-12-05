@@ -1,0 +1,19 @@
+apiVersion: cli.kyverno.io/v1alpha1
+kind: Test
+metadata:
+  name: deny-latest
+policies:
+  - ../../../manifests/kyverno/deny-latest.yaml
+resources:
+  - resources.yaml
+results:
+  - policy: deny-latest-image
+    rule: validation
+    kind: Pod
+    resources: [tag-ok, digest-ok, registry-port-tag-ok]
+    result: pass
+  - policy: deny-latest-image
+    rule: validation
+    kind: Pod
+    resources: [latest-ko, no-tag-ko, registry-port-no-tag-ko]
+    result: fail
