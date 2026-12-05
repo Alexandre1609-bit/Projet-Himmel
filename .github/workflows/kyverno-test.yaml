@@ -1,0 +1,38 @@
+---
+name: kyverno test
+
+on:
+  push:
+    branches: [ "main" ]
+    tags: [ "v*.*.*" ]
+    paths:
+      - "k8s/tests/kyverno/**"
+      - "k8s/manifests/kyverno/**"
+      - ".github/workflows/kyverno-test.yaml"
+  pull_request:
+    branches: [ "main" ]
+    types: [opened, synchronize, reopened]
+    paths:
+      - "k8s/tests/kyverno/**"
+      - "k8s/manifests/kyverno/**"
+      - ".github/workflows/kyverno-test.yaml"
+
+permissions:
+  contents: read
+
+jobs:
+  kyverno-tests:
+    name: kyverno-test-ci
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: code checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+
+      - name: Install Kyverno cli
+        uses: kyverno/action-install-cli@fcee92fca5c883169ef9927acf543e0b5fc58289 # v0.2.0
+        with:
+          release: 'v1.20.0'
+
+      - name: run kyverno scan
+        run: kyverno test ./k8s/tests --detailed-results
