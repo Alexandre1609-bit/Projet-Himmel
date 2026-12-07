@@ -1,0 +1,37 @@
+---
+hubble:
+  relay:
+    enabled: true
+  ui:
+    enabled: true
+    service:
+      type: NodePort
+      nodePort: 30082
+  metrics:
+    enabled:
+      - dns
+      - drop
+      - tcp
+      - flow
+      - port_distribution
+      - icmp
+      - "httpV2:exemplars=true;labelsContext=source_ip,source_namespace,destination_ip,destination_namespace,destination_workload,traffic_direction"
+
+prometheus:
+  enabled: true
+  port: 9962
+
+operator:
+  prometheus:
+    enabled: true
+
+gatewayAPI:
+  enabled: true
+
+k8sClientRateLimit:
+  qps: 50
+  burst: 100
+
+kubeProxyReplacement: true
+k8sServiceHost: test-cluster-control-plane
+k8sServicePort: 6443
