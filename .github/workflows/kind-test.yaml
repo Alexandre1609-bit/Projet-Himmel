@@ -1,0 +1,40 @@
+---
+name: kind-test
+
+on:
+  push:
+    branches: [ "main" ]
+    tags: [ "v*.*.*" ]
+    paths:
+      - "k8s/apps/**"
+      - "k8s/manifests/**"
+      - ".github/workflows/kind-test.yaml"
+      - "kind/**"
+  pull_request:
+    branches: [ "main" ]
+    types: [opened, synchronize, reopened]
+    paths:
+      - "k8s/apps/**"
+      - "k8s/manifests/**"
+      - ".github/workflows/kind-test.yaml"
+      - "kind/**"
+
+permissions:
+  contents: read
+
+jobs:
+  test-on-kind-cluster:
+    runs-on: ubuntu-latest
+    steps:
+      - name: code checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+
+      - name: install kind
+        uses: helm/kind-action@ea822c7bf1874f08e5a491df991c228edffc3376 # v1.15.2
+        with:
+          version: "v0.31.0"
+          kubectl_version: "v1.31.14"
+          install_only: true
+
+      - name: setup kind and apply manifests
+        run: ./kind/up.sh
