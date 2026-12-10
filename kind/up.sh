@@ -6,7 +6,7 @@ cilium_version="1.19.1"
 kyverno_version=$(yq -r '.spec.source.targetRevision // (.spec.sources[] | select(.chart) | .targetRevision)? // empty' "k8s/apps/kyverno.yaml")
 prometheus_crds_version="28.0.1"
 
-&if [[ -z "$kyverno_version" ]]; then
+if [[ -z "$kyverno_version" ]]; then
         echo "error: unknown version" >&2
         exit 1
 fi
