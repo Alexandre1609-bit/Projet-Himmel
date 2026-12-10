@@ -29,6 +29,11 @@ jobs:
       - name: code checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
 
+      - name: yq install
+        run: |
+          pip install yq==3.4.3
+          yq --version
+
       - name: install kind
         uses: helm/kind-action@ea822c7bf1874f08e5a491df991c228edffc3376 # v1.15.2
         with:

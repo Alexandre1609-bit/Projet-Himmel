@@ -3,8 +3,13 @@ set -euo pipefail
 cd "$(git rev-parse --show-toplevel)"
 
 cilium_version="1.19.1"
-kyverno_version="3.7.1"
+kyverno_version=$(yq -r '.spec.source.targetRevision // (.spec.sources[] | select(.chart) | .targetRevision)? // empty' "k8s/apps/kyverno.yaml")
 prometheus_crds_version="28.0.1"
+
+if [[ -z "$kyverno_version" ]]; then
+        echo "error: unknown version" >&2
+        exit 1
+fi
 
 #Crée le cluster kind à partir du fichier de configuration
 kind create cluster --config kind/kind-config.yaml
@@ -29,7 +34,7 @@ kubectl apply -f k8s/manifests/kyverno/
 
 #Installation des CRDs Prometheus suivant la version de l'application
 helm repo add prometheus-community https://prometheus-community.github.io/helm-charts
-kubectl wait --for=jsonpath='{.status.phase}=Active' --timeout=30s namespace/prometheus && helm install prometheu-operator-crds prometheus-community/prometheus-operator-crds --version "$prometheus_crds_version" -n prometheus
+kubectl wait --for=jsonpath='{.status.phase}=Active' --timeout=30s namespace/prometheus && helm install prometheus-operator-crds prometheus-community/prometheus-operator-crds --version "$prometheus_crds_version" -n prometheus
 
 #Création d'un faux secret en remplaçement du sealed secret de la prod
 kubectl create secret generic dns-key --from-literal=token=blabla -n network
