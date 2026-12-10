@@ -29,7 +29,7 @@ kubectl apply -f k8s/manifests/kyverno/
 
 #Installation des CRDs Prometheus suivant la version de l'application
 helm repo add prometheus-community https://prometheus-community.github.io/helm-charts
-kubectl wait --for=jsonpath='{.status.phase}=Active' --timeout=30s namespace/prometheus && helm install prometheus prometheus-community/prometheus-operator-crds --version "$prometheus_crds_version" -n prometheus
+kubectl wait --for=jsonpath='{.status.phase}=Active' --timeout=30s namespace/prometheus && helm install prometheu-operator-crds prometheus-community/prometheus-operator-crds --version "$prometheus_crds_version" -n prometheus
 
 #Création d'un faux secret en remplaçement du sealed secret de la prod
 kubectl create secret generic dns-key --from-literal=token=blabla -n network
