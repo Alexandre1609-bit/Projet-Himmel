@@ -1,7 +1,7 @@
 variable "argocd_version" {
   type        = string
   description = "argocd version"
-  default     = "9.5.4"
+  default     = "10.20.12"
 }
 
 variable "server_service_type" {

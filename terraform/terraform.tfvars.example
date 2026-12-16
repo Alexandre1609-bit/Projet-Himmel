@@ -1,7 +1,7 @@
 //cilium
-cilium_version = "1.16.0" //See https://github.com/cilium/cilium/releases
+cilium_version = "1.20.5" //See https://github.com/cilium/cilium/releases
 
 
 //argocd
 server_service_type = "xxxx" //Choose between NodePort or LoadBalancer
-argocd_version      = "3.3.x" //See https://github.com/argoproj/argo-cd/releases
+argocd_version      = "10.20.12.x" //See https://github.com/argoproj/argo-cd/releases
