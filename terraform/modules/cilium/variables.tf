@@ -1,7 +1,7 @@
 variable "cilium_version" {
   type        = string
   description = "Cilium version to deploy"
-  default     = "1.19.1"
+  default     = "1.20.5"
 }
 
 variable "server_ip" {
