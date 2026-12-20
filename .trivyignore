@@ -28,3 +28,12 @@ CVE-2026-107494 exp:2026-12-27
 
 ## busybox: Information disclosure via unconfigured HTTP daemon document root (curl + nginx) : applet httpd de busybox jamais lancée (nginx sert, curl fait une requête), correctif 1.37.0-r32 pas encore dans les images
 CVE-2026-140044 exp:2026-12-27
+
+## krb5 KDC stack exhaustion (curl): server-side KDC bug, the curl container never runs Kerberos. Fix 1.22.4-r0 not in curl 8.24.0 yet
+CVE-2026-137717 exp:2027-01-05
+
+## busybox wget FTP resume heap overflow (curl + nginx): nobody calls wget here, let alone over FTP. Fix not in the images yet
+CVE-2026-124747 exp:2027-01-05
+
+## busybox ash ifsbreakup() heap overflow (nginx): only a DoS, and the shell only reads our own entrypoint scripts. Fix not in the image yet
+CVE-2026-38754 exp:2027-01-05
