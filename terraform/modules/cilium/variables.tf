@@ -1,9 +1,3 @@
-variable "cilium_version" {
-  type        = string
-  description = "Cilium version to deploy"
-  default     = "1.20.5"
-}
-
 variable "server_ip" {
   type        = string
   description = "Ip to the main node"

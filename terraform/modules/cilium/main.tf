@@ -2,7 +2,7 @@ resource "helm_release" "cilium_helm_chart" {
   name       = "cilium"
   repository = "https://helm.cilium.io/"
   chart      = "cilium"
-  version    = var.cilium_version
+  version    = "1.20.5"
   namespace  = "kube-system"
 
   set = [{
