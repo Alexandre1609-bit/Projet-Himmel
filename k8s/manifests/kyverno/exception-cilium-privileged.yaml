@@ -3,7 +3,7 @@ apiVersion: policies.kyverno.io/v1
 kind: PolicyException
 metadata:
   name: exception-cilium-privileged
-  namespace: kube-system
+  namespace: kyverno
 spec:
   policyRefs:
     - name: deny-privileged-mode
@@ -15,17 +15,19 @@ spec:
 
     - name: mutate-secure-context-cronjobs-containers
       kind: MutatingPolicy
-    - name: mutate-secure-context-cronjobs-initContainers
+    - name: mutate-secure-context-cronjobs-init-containers
       kind: MutatingPolicy
     - name: mutate-secure-context-pods-containers
       kind: MutatingPolicy
-    - name: mutate-secure-context-pods-initContainers
+    - name: mutate-secure-context-pods-init-containers
       kind: MutatingPolicy
     - name: mutate-secure-context-workloads-containers
       kind: MutatingPolicy
-    - name: mutate-secure-context-workloads-initContainers
+    - name: mutate-secure-context-workloads-init-containers
       kind: MutatingPolicy
   matchConditions:
+    - name: is-kube-system-namespace
+      expression: object.metadata.namespace == 'kube-system'
     - name: is-cilium-service-account
       expression: >
         (has(object.spec.serviceAccountName) && object.spec.serviceAccountName in ['cilium', 'cilium-envoy', 'cilium-operator']) ||
