@@ -13,13 +13,11 @@ provider "helm" {
 }
 
 module "cilium" {
-  source         = "./modules/cilium"
-  cilium_version = var.cilium_version
+  source = "./modules/cilium"
 }
 
 
 module "argocd" {
   source              = "./modules/argocd"
   server_service_type = var.server_service_type
-  argocd_version      = var.argocd_version
 }
