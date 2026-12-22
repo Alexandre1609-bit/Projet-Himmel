@@ -2,7 +2,7 @@
 set -euo pipefail
 cd "$(git rev-parse --show-toplevel)"
 
-cilium_version="1.19.1"
+cilium_version="1.20.5"
 kyverno_version=$(yq -r '.spec.source.targetRevision // (.spec.sources[] | select(.chart) | .targetRevision)? // empty' "k8s/apps/kyverno.yaml")
 prometheus_crds_version="33.0.2"
 
