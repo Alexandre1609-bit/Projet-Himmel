@@ -37,3 +37,6 @@ CVE-2026-124747 exp:2027-01-05
 
 ## busybox ash ifsbreakup() heap overflow (nginx): only a DoS, and the shell only reads our own entrypoint scripts. Fix not in the image yet
 CVE-2026-38754 exp:2027-01-05
+
+## krb5 auth_to_local bypass (curl): needs a Kerberos realm, the curl container never runs Kerberos. Fix 1.22.4-r0 not in curl 8.24.0 yet
+CVE-2026-144713 exp:2027-01-05
