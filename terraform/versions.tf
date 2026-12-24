@@ -5,7 +5,7 @@ terraform {
 
     kubernetes = {
       source  = "hashicorp/kubernetes"
-      version = "~>3.0.1"
+      version = "~> 3.6.0"
     }
 
     helm = {
