@@ -3,7 +3,7 @@ apiVersion: policies.kyverno.io/v1
 kind: PolicyException
 metadata:
   name: exception-falco-privileged
-  namespace: falco
+  namespace: kyverno
 spec:
   policyRefs:
     - name: deny-privileged-mode
@@ -15,18 +15,20 @@ spec:
 
     - name: mutate-secure-context-cronjobs-containers
       kind: MutatingPolicy
-    - name: mutate-secure-context-cronjobs-initContainers
+    - name: mutate-secure-context-cronjobs-init-containers
       kind: MutatingPolicy
     - name: mutate-secure-context-pods-containers
       kind: MutatingPolicy
-    - name: mutate-secure-context-pods-initContainers
+    - name: mutate-secure-context-pods-init-containers
       kind: MutatingPolicy
     - name: mutate-secure-context-workloads-containers
       kind: MutatingPolicy
-    - name: mutate-secure-context-workloads-initContainers
+    - name: mutate-secure-context-workloads-init-containers
       kind: MutatingPolicy
   matchConditions:
+    - name: is-falco-namespace
+      expression: object.metadata.namespace == 'falco'
     - name: is-falco-service-account
       expression: >
-        (has(object.spec.serviceAccountName) && object.spec.serviceAccountName == 'falco') ||
-        (has(object.spec.template.spec.serviceAccountName) && object.spec.template.spec.serviceAccountName == 'falco')
+        (has(object.spec.serviceAccountName) && object.spec.serviceAccountName == 'falco')
+        || (has(object.spec.template) && has(object.spec.template.spec.serviceAccountName) && object.spec.template.spec.serviceAccountName == 'falco')
