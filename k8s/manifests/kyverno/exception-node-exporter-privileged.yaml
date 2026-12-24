@@ -30,5 +30,5 @@ spec:
       expression: object.metadata.namespace == 'prometheus'
     - name: is-node-exporter-service-account
       expression: >
-        (has(object.spec.serviceAccountName) && object.spec.serviceAccountName == 'prometheus-prometheus-node-exporter') ||
-        (has(object.spec.template.spec.serviceAccountName) && object.spec.template.spec.serviceAccountName == 'prometheus-prometheus-node-exporter')
+        (has(object.spec.serviceAccountName) && object.spec.serviceAccountName == 'prometheus-prometheus-node-exporter')
+        || (has(object.spec.template) && has(object.spec.template.spec.serviceAccountName) && object.spec.template.spec.serviceAccountName == 'prometheus-prometheus-node-exporter')

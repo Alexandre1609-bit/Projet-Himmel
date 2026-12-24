@@ -24,7 +24,7 @@ kubectl wait --for=condition=Ready --timeout=300s nodes --all
 
 #Installation de la chart Kyverno dans son namespace dédié avec la même version que sur la prod
 helm repo add kyverno https://kyverno.github.io/kyverno/
-helm install kyverno kyverno/kyverno --version "$kyverno_version" -n kyverno --create-namespace --wait --timeout=600s
+helm install kyverno kyverno/kyverno --version "$kyverno_version" -n kyverno --create-namespace --wait --timeout=600s --set features.policyExceptions.enabled=true --set features.policyExceptions.namespace='kyverno'
 
 #Création des namespaces
 kubectl apply -f 'k8s/manifests/*/*-ns.yaml'
