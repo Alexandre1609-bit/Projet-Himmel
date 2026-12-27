@@ -4,15 +4,26 @@ kind: CronJob
 metadata:
   name: duckdns-updater
   namespace: network
+  labels:
+    app.kubernetes.io/name: duckdns-updater
+    env: prod
 spec:
   schedule: "*/15 * * * *"
   concurrencyPolicy: Forbid
   successfulJobsHistoryLimit: 1
   failedJobsHistoryLimit: 2
   jobTemplate:
+    metadata:
+      labels:
+        app.kubernetes.io/name: duckdns-updater
+        env: prod
     spec:
       activeDeadlineSeconds: 300
       template:
+        metadata:
+          labels:
+            app.kubernetes.io/name: duckdns-updater
+            env: prod
         spec:
           securityContext:
             seccompProfile:
@@ -24,6 +35,13 @@ spec:
           containers:
             - name: duckdns-curl
               image: curlimages/curl:8.24.0
+              resources:
+                limits:
+                  cpu: 100m
+                  memory: 64Mi
+                requests:
+                  cpu: 10m
+                  memory: 16Mi
               env:
                 - name: DUCKDNS_TOKEN
                   valueFrom:
