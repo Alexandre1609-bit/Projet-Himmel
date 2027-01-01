@@ -1,42 +1,14 @@
-# krb5 (curlimages/curl:8.23.0) ! CVE côté serveur KDC/kadmind, non atteignables :
-# le conteneur fait une seule requête HTTPS vers DuckDNS, sans Kerberos donc ignore tempo acceptable pour pouvoir push
-# Correctif : krb5 1.22.3-r0, pas encore d'image curl reconstruite d'après page officielle docker de l'image
-# À retirer dès qu'une nouvelle image curl est disponible !
-CVE-2026-107364 exp:2026-12-11
-CVE-2026-112315 exp:2026-12-11
-CVE-2026-112316 exp:2026-12-11
-CVE-2026-112317 exp:2026-12-11
-CVE-2026-112318 exp:2026-12-11
-CVE-2026-112319 exp:2026-12-11
-CVE-2026-112320 exp:2026-12-11
-CVE-2026-112321 exp:2026-12-11
-CVE-2026-112322 exp:2026-12-11
-CVE-2026-112323 exp:2026-12-11
-CVE-2026-118380 exp:2026-12-11
-CVE-2026-119079 exp:2026-12-11
-CVE-2026-40355 exp:2026-12-11
-CVE-2026-40356 exp:2026-12-11
-CVE-2026-71199 exp:2026-12-11
-CVE-2026-71200 exp:2026-12-11
-
-
-##openssl: openssl: Denial of Service via memory leak in QUIC:  pas de QUIC configuré, et correctif attendu dans l'image
-CVE-2026-124709 exp:2026-12-27
-
-## openssl: Denial of Service via unbounded QUIC frame queueing (curl + nginx) : pas de QUIC configuré, correctif 3.5.10 pas encore dans les images
-CVE-2026-107494 exp:2026-12-27
-
-## busybox: Information disclosure via unconfigured HTTP daemon document root (curl + nginx) : applet httpd de busybox jamais lancée (nginx sert, curl fait une requête), correctif 1.37.0-r32 pas encore dans les images
-CVE-2026-140044 exp:2027-01-05
+## busybox: Information disclosure via unconfigured HTTP daemon document root (nginx) : applet httpd de busybox jamais lancée (nginx sert les pages lui-même), correctif 1.37.0-r32 pas encore dans les images
+CVE-2026-140044 exp:2027-01-26
 
 ## krb5 KDC stack exhaustion (curl): server-side KDC bug, the curl container never runs Kerberos. Fix 1.22.4-r0 not in curl 8.24.0 yet
-CVE-2026-137717 exp:2027-01-05
+CVE-2026-137717 exp:2027-01-26
 
 ## busybox wget FTP resume heap overflow (curl + nginx): nobody calls wget here, let alone over FTP. Fix not in the images yet
-CVE-2026-124747 exp:2027-01-05
+CVE-2026-124747 exp:2027-01-26
 
 ## busybox ash ifsbreakup() heap overflow (nginx): only a DoS, and the shell only reads our own entrypoint scripts. Fix not in the image yet
-CVE-2026-38754 exp:2027-01-05
+CVE-2026-38754 exp:2027-01-26
 
 ## krb5 auth_to_local bypass (curl): needs a Kerberos realm, the curl container never runs Kerberos. Fix 1.22.4-r0 not in curl 8.24.0 yet
-CVE-2026-144713 exp:2027-01-05
+CVE-2026-144713 exp:2027-01-26
