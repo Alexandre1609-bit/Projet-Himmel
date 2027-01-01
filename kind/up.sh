@@ -2,7 +2,7 @@
 set -euo pipefail
 cd "$(git rev-parse --show-toplevel)"
 
-cilium_version="1.20.5"
+cilium_version="1.20.6"
 kyverno_version=$(yq -r '.spec.source.targetRevision // (.spec.sources[] | select(.chart) | .targetRevision)? // empty' "k8s/apps/kyverno.yaml")
 prometheus_crds_version="33.0.2"
 
@@ -15,7 +15,7 @@ fi
 kind create cluster --config kind/kind-config.yaml
 
 #Installation des CRDs gateway-api pour que Cilium puisse les utiliser
-kubectl apply -f https://github.com/kubernetes-sigs/gateway-api/releases/download/v1.1.0/experimental-install.yaml
+kubectl apply -f https://github.com/kubernetes-sigs/gateway-api/releases/download/v1.6.3/standard-install.yaml
 
 #Installation de Cilium
 helm repo add cilium https://helm.cilium.io/
