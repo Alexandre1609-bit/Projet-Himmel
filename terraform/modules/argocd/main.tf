@@ -2,7 +2,7 @@ resource "helm_release" "argocd" {
   name       = "argocd"
   repository = "https://argoproj.github.io/argo-helm"
   chart      = "argo-cd"
-  version    = "10.21.2"
+  version    = "10.21.3"
   namespace  = "argocd"
   set = [{
     name  = "server.service.type"
